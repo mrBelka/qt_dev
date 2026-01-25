@@ -1,0 +1,41 @@
+{
+  "name": "qt-dev",
+  "context": "..",
+  "dockerFile": "Dockerfile",
+  "remoteUser": "user",
+  "runArgs": ["--hostname=dev"],
+  "workspaceMount": "source=${localWorkspaceFolder},target=/home/user/Workspace/qt_dev,type=bind,consistency=cached",
+  "workspaceFolder": "/home/user/Workspace/qt_dev",
+  "forwardPorts": ["22:2201"],
+  "containerEnv": {
+    "DISPLAY": "${localEnv:DISPLAY}",
+    "WAYLAND_DISPLAY": "${localEnv:WAYLAND_DISPLAY}",
+    "XDG_RUNTIME_DIR": "${localEnv:XDG_RUNTIME_DIR}",
+    "PULSE_SERVER": "unix:${localEnv:XDG_RUNTIME_DIR}/pulse/native"
+  },
+  "mounts": [
+	"source=/home/user/.ssh,target=/home/user/.ssh,type=bind,ro",
+	"source=/tmp/.X11-unix,target=/tmp/.X11-unix,type=bind",
+    "source=/mnt/wslg,target=/mnt/wslg,type=bind"
+  ],
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-vscode.cpptools",
+        "ms-vscode.cmake-tools",
+        "twxs.cmake",
+        "mhutchie.git-graph",
+        "waderyan.gitblame",
+        "ibm.output-colorizer"
+      ],
+      "settings": {
+        "editor.tabSize": 2
+      }
+    }
+  },
+  "postCreateCommand": [
+    "ln -sf /home/user/Workspace/qt_dev/pre_commit_configs/pre_commit_config.yaml /home/user/Workspace/qt_dev/.pre-commit-config.yaml",
+    "ln -sf /home/user/Workspace/qt_dev/pre_commit_configs/clang_format /home/user/Workspace/qt_dev/.clang-format",
+    "ln -sf /home/user/Workspace/qt_dev/pre_commit_configs/cmake_format.yaml /home/user/Workspace/qt_dev/.cmake_format.yaml"
+  ]
+}
